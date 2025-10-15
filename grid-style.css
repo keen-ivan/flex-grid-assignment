@@ -1,0 +1,98 @@
+/*
+ * CSS GRID IMPLEMENTATION
+ * Goal: Achieve the 3-column layout using only CSS Grid
+ */
+
+/* 1. Base Layout Setup */
+body {
+    /* The core setup for the entire page structure */
+    display: grid;
+    
+    /* Defines the column structure: one full-width column */
+    grid-template-columns: 1fr;
+    
+    /* Defines the row structure and the named areas for all elements */
+    grid-template-areas:
+        "header" /* Header sits in the top row */
+        "nav"    /* Nav sits below the header */
+        "content" /* The main 3-column container sits here */
+        "footer"; /* Footer sits at the bottom */
+    
+    min-height: 100vh;
+}
+
+/* Assign the main structural elements to their grid areas */
+.header { grid-area: header; }
+.nav { grid-area: nav; }
+.page-container { grid-area: content; } /* The container gets the 'content' area */
+.footer { grid-area: footer; }
+
+
+/* 2. Desktop Layout (Default: >= 1024px) */
+/* The .page-container creates the three-column grid within its allocated 'content' area */
+.page-container {
+    display: grid;
+    
+    /* Define the columns for the 20% 60% 20% split using fractional units (1fr = 20%) */
+    grid-template-columns: 1fr 3fr 1fr; 
+    
+    /* Define the grid areas for the desktop structure */
+    grid-template-areas:
+        "left main right";
+}
+
+/* Assign the three column elements to their respective named areas */
+.left-sidebar { 
+    grid-area: left; 
+}
+.main-content { 
+    grid-area: main; 
+}
+.right-sidebar { 
+    grid-area: right; 
+}
+
+
+/* 3. Tablet Layout (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+    /* Requirements: Left/Right sidebars become equal width columns below the main content. */
+    
+    .page-container {
+        /* Redefine columns: Two equal columns (50% each) for the sidebars to sit in */
+        grid-template-columns: 1fr 1fr; 
+        
+        /* Redefine areas: main spans both columns, left and right are side-by-side below it */
+        grid-template-areas:
+            "main main" 
+            "left right";
+    }
+    
+    /* The elements' grid-area names (left, main, right) automatically reflow into the new layout! */
+}
+
+
+/* 4. Mobile Layout (< 768px) */
+@media (max-width: 767px) {
+    /* Requirements: All sections stack vertically (100% width). */
+
+    /* Redefine the body grid to stack everything in one single column */
+    body {
+        grid-template-areas:
+            "header"
+            "nav"
+            "main-content" /* The main content area comes before the sidebars in the stack */
+            "left-sidebar"
+            "right-sidebar"
+            "footer";
+    }
+
+    /* We must now map the children of .page-container directly to the body grid areas */
+    .page-container {
+        display: contents; /* Removes the container's box, allowing children to participate in the parent grid */
+    }
+    
+    /* Re-map the children to the newly defined body grid areas */
+    .left-sidebar { grid-area: left-sidebar; }
+    .main-content { grid-area: main-content; }
+    .right-sidebar { grid-area: right-sidebar; }
+}

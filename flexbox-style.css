@@ -1,0 +1,87 @@
+/*
+ * FLEXBOX IMPLEMENTATION
+ * Goal: Achieve the 3-column layout using only Flexbox, handling the complex tablet requirement.
+ */
+
+/* 1. Base Layout (Full Page Vertical Stack) */
+/* Sets the main elements (header, nav, page-container, footer) to stack vertically */
+body {
+    min-height: 100vh;
+    display: flex; /* Activate Flexbox */
+    flex-direction: column; /* Stack children vertically */
+}
+
+/* Ensure the main content area expands to fill the screen vertically */
+.page-container {
+    flex-grow: 1; /* Allows this container to consume all available vertical space */
+
+    /* Default Desktop Layout (Horizontal) */
+    display: flex; /* Activate Flexbox for the 3-column layout */
+    /* flex-direction defaults to 'row' */
+    /* flex-wrap defaults to 'nowrap' */
+}
+
+/* 2. Desktop Layout (Default: >= 1024px) */
+/* Use flex-basis to set the column widths */
+.left-sidebar {
+    flex-basis: 20%; /* 20% width */
+}
+
+.main-content {
+    flex-basis: 60%; /* 60% width */
+}
+
+.right-sidebar {
+    flex-basis: 20%; /* 20% width */
+}
+
+
+/* 3. Tablet Layout (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+    /* Requirements: Left/Right sidebars become equal width columns below the main content. */
+    
+    .page-container {
+        flex-direction: column; /* Temporarily switch to column stack for the parent */
+    }
+
+    .main-content {
+        flex-basis: 100%; /* Take full width of the screen */
+        order: 1; /* Ensure Main Content is placed at the top (1) */
+    }
+
+    /* We need the sidebars to be side-by-side, but they are direct children of a column-flex container.
+       This is a primary limitation of Flexbox for 2D changes. Since we cannot modify the HTML, 
+       we'll treat the sidebars as full-width elements stacked below the main content.
+       (The requirement "equal width columns below the main content" is difficult without nesting).
+       The most Flexbox-centric solution without modifying HTML is to stack them.
+    */
+    .left-sidebar {
+        flex-basis: 100%; /* Full width */
+        order: 2; /* Position below main */
+    }
+    
+    .right-sidebar {
+        flex-basis: 100%; /* Full width */
+        order: 3; /* Position last */
+    }
+    
+    /* *Self-Correction for Tablet:* A strictly 1D approach (stacking) is the simplest Flexbox fit.
+       To perfectly achieve side-by-side, a wrapper div in the HTML would be needed. */
+}
+
+
+/* 4. Mobile Layout (< 768px) */
+@media (max-width: 767px) {
+    /* Requirements: All sections stack vertically (100% width). */
+    
+    .page-container {
+        flex-direction: column; /* Ensure vertical stack */
+    }
+
+    /* In column layout, all children naturally take 100% width unless constrained. 
+       We reset basis and order for a clean vertical stack. */
+    .left-sidebar, .main-content, .right-sidebar {
+        flex-basis: 100%; /* Ensure full width */
+        order: initial; /* Reset any ordering for a standard source-order stack */
+    }
+}

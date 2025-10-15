@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 3: Complex Layout</title>
+    
+    <link rel="stylesheet" href="flexbox-style.css"> 
+    
+    <style>
+        /* Basic styling for visibility - DO NOT CHANGE LAYOUT PROPERTIES HERE */
+        body { margin: 0; font-family: Arial, sans-serif; text-align: center; }
+        /* Add a border and padding to all layout elements for clear visualization */
+        .header, .nav, .page-container, .left-sidebar, .main-content, .right-sidebar, .footer { 
+            border: 2px solid #333; 
+            padding: 10px; 
+            box-sizing: border-box; /* Include padding/border in the element's total width/height */
+        }
+        
+        .header { background-color: #333; color: white; height: 80px; line-height: 60px; }
+        .nav { background-color: #555; color: white; height: 50px; line-height: 30px; }
+        .main-content { background-color: #f4f4f4; min-height: 400px; }
+        .left-sidebar { background-color: #e0e0e0; }
+        .right-sidebar { background-color: #e0e0e0; }
+        .footer { background-color: #333; color: white; height: 60px; line-height: 40px; }
+        
+        /* Ensure the body expands to allow for Flexbox/Grid manipulation */
+        body { min-height: 100vh; }
+    </style>
+</head>
+<body>
+
+    <header class="header">Header</header>
+    
+    <nav class="nav">Navigation Menu</nav>
+    
+    <div class="page-container">
+        <aside class="left-sidebar">Left Sidebar (20%)</aside>
+        <main class="main-content">Main Content (60%)</main>
+        <aside class="right-sidebar">Right Sidebar (20%)</aside>
+    </div>
+    
+    <footer class="footer">Footer</footer>
+
+</body>
+</html>
